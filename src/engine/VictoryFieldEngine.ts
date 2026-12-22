@@ -92,6 +92,10 @@ export class VictoryFieldEngine {
   private container: HTMLElement;
   private callbacks: EngineCallbacks;
   private isSoftwareGl: boolean;
+  /** Phones, tablets, low-memory devices, or a device that already lost its GPU context once. */
+  private lowPower = false;
+  private lostFallbackTimer: number | null = null;
+  private qualitySharp = true;
   private renderer: THREE.WebGLRenderer;
   private scene: THREE.Scene;
   private camera: THREE.PerspectiveCamera;
@@ -285,13 +289,26 @@ export class VictoryFieldEngine {
       powerPreference: 'default',
       failIfMajorPerformanceCaveat: false,
     };
+    this.lowPower = (() => {
+      try {
+        const touch = window.matchMedia?.('(pointer: coarse)').matches || navigator.maxTouchPoints > 1;
+        const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+        const lostBefore = window.localStorage?.getItem('vf-gfx-low') === '1';
+        return touch || mem <= 4 || lostBefore;
+      } catch {
+        return false;
+      }
+    })();
+    // MSAA is fixed when the context is made, so phones and tablets never ask for it
     const attempts: Array<[string, WebGLContextAttributes]> = [
       ['webgl2', { ...baseOpts, antialias: true }],
       ['webgl2', { ...baseOpts, antialias: false }],
       ['webgl', { ...baseOpts, antialias: true }],
       ['webgl', { ...baseOpts, antialias: false }],
       ['experimental-webgl', { ...baseOpts, antialias: false }],
-    ];
+    ].filter(([, o]) => !(this.lowPower && (o as WebGLContextAttributes).antialias)) as Array<
+      [string, WebGLContextAttributes]
+    >;
     let initialGl: WebGLRenderingContext | null = null;
     let acquiredAntialias = false;
     for (const [kind, opts] of attempts) {
@@ -328,7 +345,7 @@ export class VictoryFieldEngine {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.94; // Balanced, soft, glare-free exposure
-    this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(this.pickPixelRatio(w, h, true));
     this.renderer.setSize(w, h);
     this.renderer.shadowMap.enabled = !this.isSoftwareGl;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -593,7 +610,7 @@ export class VictoryFieldEngine {
     this.sunLight = new THREE.DirectionalLight(0xfff4e0, 2.2);
     this.sunLight.position.set(-340, 260, 180);
     this.sunLight.castShadow = !this.isSoftwareGl;
-    this.sunLight.shadow.mapSize.set(2048, 2048);
+    this.sunLight.shadow.mapSize.set(this.lowPower ? 1024 : 2048, this.lowPower ? 1024 : 2048);
     this.sunLight.shadow.camera.near = 40;
     this.sunLight.shadow.camera.far = 1400;
     const d = 440;
@@ -681,6 +698,7 @@ export class VictoryFieldEngine {
       this.camera.fov = this.camGoalFov;
     }
     this.camera.updateProjectionMatrix();
+    this.renderer.setPixelRatio(this.pickPixelRatio(w, h, this.qualitySharp));
     this.renderer.setSize(w, h);
   };
 
@@ -792,18 +810,57 @@ export class VictoryFieldEngine {
     }
   };
 
+  /**
+   * Keep the drawing buffer inside what the GPU can hold. A tablet at devicePixelRatio 2 renders
+   * ~11M pixels plus shadows, which makes mobile GPUs drop the context (and the app fall back to 2D).
+   */
+  private pickPixelRatio(w: number, h: number, sharp: boolean) {
+    if (this.isSoftwareGl) return 1;
+    const dpr = window.devicePixelRatio || 1;
+    const budget = this.lowPower ? (sharp ? 2.4e6 : 1.4e6) : sharp ? 8.3e6 : 3.7e6;
+    const fit = Math.sqrt(budget / Math.max(1, w * h));
+    return Math.max(0.6, Math.min(dpr, this.lowPower ? 1.5 : 2, fit));
+  }
+
+  /** After a GPU context loss, run lighter from then on so it does not happen again. */
+  private enterLowPower() {
+    this.lowPower = true;
+    try {
+      window.localStorage?.setItem('vf-gfx-low', '1');
+    } catch {
+      // storage blocked
+    }
+  }
+
   private handleContextLost = (e: Event) => {
     e.preventDefault();
     if (this.contextLost) return;
     this.contextLost = true;
+    this.enterLowPower();
     cancelAnimationFrame(this.frameId);
     window.clearTimeout(this.frameId);
-    this.callbacks.onContextLost?.();
+    // The browser usually gives the context back within a moment; only show the 2D view if it doesn't.
+    if (this.lostFallbackTimer !== null) window.clearTimeout(this.lostFallbackTimer);
+    this.lostFallbackTimer = window.setTimeout(() => {
+      this.lostFallbackTimer = null;
+      if (this.contextLost && !this.disposed) this.callbacks.onContextLost?.();
+    }, 4000);
   };
 
   private handleContextRestored = () => {
     if (this.disposed) return;
     this.contextLost = false;
+    if (this.lostFallbackTimer !== null) {
+      window.clearTimeout(this.lostFallbackTimer);
+      this.lostFallbackTimer = null;
+    }
+    const cw = Math.max(1, this.container.clientWidth);
+    const ch = Math.max(1, this.container.clientHeight);
+    this.renderer.setPixelRatio(this.pickPixelRatio(cw, ch, true));
+    this.renderer.setSize(cw, ch);
+    this.sunLight.shadow.mapSize.set(1024, 1024);
+    this.sunLight.shadow.map?.dispose();
+    this.sunLight.shadow.map = null;
     this.rebuildEnvironmentMap();
     this.renderer.shadowMap.needsUpdate = true;
     this.clock.getDelta();
@@ -938,7 +995,10 @@ export class VictoryFieldEngine {
   public setQuality(mode: 'sharp' | 'fast') {
     if (this.isSoftwareGl) return;
     const isSharp = mode === 'sharp';
-    this.renderer.setPixelRatio(isSharp ? Math.min(window.devicePixelRatio, 2) : 1);
+    this.qualitySharp = isSharp;
+    const cw = Math.max(1, this.container.clientWidth);
+    const ch = Math.max(1, this.container.clientHeight);
+    this.renderer.setPixelRatio(this.pickPixelRatio(cw, ch, isSharp));
     this.renderer.shadowMap.enabled = isSharp;
     this.sunLight.castShadow = isSharp;
     this.renderer.shadowMap.needsUpdate = true;
