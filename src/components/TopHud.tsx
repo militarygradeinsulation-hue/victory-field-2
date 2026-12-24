@@ -19,6 +19,7 @@ import type { GameSnapshot, VenueDrawerTab } from '../types/stadium';
 import { IndyOriginalCrest } from './SvgAssets';
 
 interface TopHudProps {
+  onOpenMenu?: () => void;
   game: GameSnapshot;
   audioOn: boolean;
   musicOn: boolean;
@@ -53,6 +54,7 @@ export function TopHud({
   cartCount,
   activeDrawer,
   isPlayingGame,
+  onOpenMenu,
   ownerOpen,
   franchiseCash,
   franchiseFillPct,
@@ -75,6 +77,16 @@ export function TopHud({
     <header className="pointer-events-none fixed top-0 left-0 right-0 z-20 flex items-center justify-between gap-2 px-2.5 sm:px-4 pt-[max(0.5rem,env(safe-area-inset-top))]">
       {/* Slim Top-Left Title + Owner Cash & Fill% */}
       <div className="flex items-center gap-1.5 min-w-0 shrink">
+        {onOpenMenu && (
+          <button
+            onClick={onOpenMenu}
+            aria-label="Main menu"
+            className="pointer-events-auto flex h-9 min-w-[44px] items-center justify-center rounded-lg border border-white/15 px-2.5 text-xs font-bold uppercase tracking-wide text-white hover:border-white/40 cursor-pointer"
+            style={{ backgroundColor: 'rgba(12, 21, 36, 0.84)' }}
+          >
+            Menu
+          </button>
+        )}
         <button
           onClick={onToggleOwner}
           title="Open Owner's Office"

@@ -1,4 +1,4 @@
-export type OwnerTab = 'overview' | 'ops' | 'staff' | 'marketing' | 'deals';
+export type OwnerTab = 'overview' | 'ops' | 'staff' | 'marketing' | 'deals' | 'finance';
 
 export interface StaffMember {
   id: string;

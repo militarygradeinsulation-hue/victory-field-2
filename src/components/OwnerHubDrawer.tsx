@@ -58,6 +58,10 @@ interface OwnerHubDrawerProps {
   onReplayIntro: () => void;
   hasPendingScenario: boolean;
   onOpenScenario: () => void;
+  /** Run the Club tier decides which tabs show */
+  allowedTabs?: OwnerTab[];
+  financePanel?: React.ReactNode;
+  tierLabel?: string;
 }
 
 export function OwnerHubDrawer({
@@ -87,6 +91,9 @@ export function OwnerHubDrawer({
   onReplayIntro,
   hasPendingScenario,
   onOpenScenario,
+  allowedTabs,
+  financePanel,
+  tierLabel,
 }: OwnerHubDrawerProps) {
   const [tab, setTab] = useState<OwnerTab>('overview');
   const [outcomeFilter, setOutcomeFilter] = useState<'all' | 'wins' | 'sellouts'>('all');
@@ -254,7 +261,10 @@ export function OwnerHubDrawer({
           ['staff', 'Staff', Users],
           ['marketing', 'Promo', Megaphone],
           ['deals', 'Deals', Handshake],
-        ] as [OwnerTab, string, typeof TrendingUp][]).map(([id, label, Icon]) => (
+          ['finance', 'Finance', TrendingUp],
+        ] as [OwnerTab, string, typeof TrendingUp][])
+          .filter(([id]) => (allowedTabs ? allowedTabs.includes(id) : id !== 'finance'))
+          .map(([id, label, Icon]) => (
           <button
             key={id}
             onClick={() => setTab(id)}
@@ -274,6 +284,8 @@ export function OwnerHubDrawer({
 
       {/* Scrollable Workspace Body */}
       <div className="vf-scroll flex-1 overflow-y-auto px-4 py-3 space-y-4">
+        {tierLabel && <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#d4a34b]">{tierLabel} club</div>}
+        {tab === 'finance' && financePanel}
         {tab === 'overview' && (
           <>
             {/* Interactive Victory Field Crowd Mood Seating Map */}
@@ -690,13 +702,13 @@ export function OwnerHubDrawer({
                 </button>
               </div>
 
-              {/* Rowdie Mascot Energy Gauge */}
+              {/* Hoot Mascot Energy Gauge */}
               <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between text-[11px] tabular-nums">
                     <span className="flex items-center gap-1 text-slate-300 font-medium">
                       <Flame className="h-3.5 w-3.5 text-amber-400" />
-                      <span>Rowdie Energy</span>
+                      <span>Hoot Energy</span>
                     </span>
                     <span className="font-mono text-amber-300">{Math.round(state.mascotEnergy ?? 0)}%</span>
                   </div>

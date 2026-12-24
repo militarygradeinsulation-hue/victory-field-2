@@ -296,7 +296,7 @@ export function buildField(maxAnisotropy: number): FieldBuildResult {
     group.add(poleGroup);
   });
 
-  // Authentic Victory Field Foul-Territory Bullpens (LF = Home Indians, RF = Visitors)
+  // Authentic Victory Field Foul-Territory Bullpens (LF = Home Indy, RF = Visitors)
   const buildBullpen = (side: -1 | 1) => {
     const bp = new THREE.Group();
     bp.name = side === -1 ? 'Bullpen_Home_LF' : 'Bullpen_Visitor_RF';
@@ -410,7 +410,7 @@ export function buildField(maxAnisotropy: number): FieldBuildResult {
     group.add(tGroup);
   }
 
-  // Flagpoles behind center field wall (USA, Indiana, Indianapolis Indians)
+  // Flagpoles behind center field wall (USA, Indiana, Indy home team)
   const flagConfigs: { x: number; color: number }[] = [
     { x: -16, color: 0x1e3a8a },
     { x: 0, color: 0xb51e2e },
@@ -496,7 +496,7 @@ export function buildField(maxAnisotropy: number): FieldBuildResult {
     backstopGroup.add(net);
   }
 
-  // Behind-the-plate Victory Field Indians heritage banner
+  // Behind-the-plate Victory Field Indy heritage banner
   const hpSignTex = createSignTexture(
     "INDY'S ORIGINAL HOME TEAM",
     'EST. 1902 • 12 CHAMPIONSHIPS • VICTORY FIELD',
@@ -514,7 +514,7 @@ export function buildField(maxAnisotropy: number): FieldBuildResult {
   backstopGroup.add(hpBanner);
   group.add(backstopGroup);
 
-  // Build Detailed Sunken Dugouts (3B = Home Indians, 1B = Visitors)
+  // Build Detailed Sunken Dugouts (3B = Home Indy, 1B = Visitors)
   // Accurately aligned at (side * 76, 0, -34) — ~48 to 108 ft from home plate!
   const buildDugout = (
     side: -1 | 1,
@@ -561,7 +561,7 @@ export function buildField(maxAnisotropy: number): FieldBuildResult {
       dg.add(sw);
     });
 
-    // Dugout flat roof (Rowdie stands & dances squarely on Home 3B roof!)
+    // Dugout flat roof (Hoot stands & dances squarely on Home 3B roof!)
     const roof = new THREE.Mesh(new THREE.BoxGeometry(15.2, 1.2, 61.4), steelGreenMat);
     roof.position.set(side * 4.2, 9.0, 0);
     roof.castShadow = true;
@@ -634,7 +634,7 @@ export function buildField(maxAnisotropy: number): FieldBuildResult {
     group.add(dg);
   };
 
-  buildDugout(-1, 'INDIANAPOLIS INDIANS', 'HOME DUGOUT • THIRD BASE', '#b51e2e', 'dugout3b');
+  buildDugout(-1, 'HOME TEAM', 'HOME DUGOUT • THIRD BASE', '#b51e2e', 'dugout3b');
   buildDugout(1, 'VISITING CLUBHOUSE', 'VISITOR DUGOUT • FIRST BASE', '#d4a34b', 'dugout1b');
 
   // Playing field click target

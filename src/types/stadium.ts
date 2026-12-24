@@ -68,6 +68,8 @@ export interface KidGameState {
   stars: number;
   pitchesLeft: number;
   totalPitches: number;
+  /** Home Run Derby clock in seconds */
+  timeLeft?: number;
   // Play Ball 3-inning match fields
   inning: number;
   totalInnings: number;
@@ -115,7 +117,7 @@ export interface KidGameState {
 
 export interface ConcessionItem {
   id: string;
-  stand: 'Indy Burger Kitchen' | 'Hot Corner Dogs' | 'Sun King Landing' | 'The Knot Hole';
+  stand: 'Indy Burger Kitchen' | 'Hot Corner Dogs' | 'The Landing Taproom' | 'The Knot Hole';
   name: string;
   description: string;
   price: number;

@@ -240,13 +240,13 @@ export function buildConcourseVenues(maxAnisotropy: number): VenueBuildResult {
     0x164030,
   );
 
-  // Sun King Landing Bar Pavilion (plaza behind the Landing, LF corner)
+  // The Landing Taproom Bar Pavilion (plaza behind the Landing, LF corner)
   buildFoodPavilion(
-    'Sun King Landing',
+    'The Landing Taproom',
     new THREE.Vector3(-324, -6.56, -80),
     -1.449,
     [
-      ['Sun King Indians Lager', '$11.50'],
+      ['Landing Lager', '$11.50'],
       ['Sunlight Cream Ale', '$11.50'],
       ['Warm Bavarian Pretzel', '$8.50'],
       ['Loaded Circle City Tots', '$10.25'],

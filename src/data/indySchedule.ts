@@ -106,7 +106,7 @@ export const INITIAL_ENTERTAINERS: EntertainerAct[] = [
   },
   {
     id: 'ent-youth',
-    name: 'Rowdie & Indy Youth Dance',
+    name: 'Hoot & Indy Youth Dance',
     genre: 'Family Halftime Crew',
     popularity: 64,
     askingFee: 5200,
