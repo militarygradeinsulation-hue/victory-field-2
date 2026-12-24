@@ -11,6 +11,7 @@ import {
   createRadialGlowTexture,
   createSignTexture,
 } from '../textures';
+import { addGroundDetail } from '../scans';
 
 export interface FieldBuildResult {
   group: THREE.Group;
@@ -48,6 +49,7 @@ export function buildField(maxAnisotropy: number): FieldBuildResult {
     roughness: 0.96,
     metalness: 0.0,
   });
+  addGroundDetail(fieldMat, maxAnisotropy);
   const fieldMesh = new THREE.Mesh(fieldGeo, fieldMat);
   fieldMesh.position.set(
     (fieldTex.bounds.minX + fieldTex.bounds.maxX) / 2,
