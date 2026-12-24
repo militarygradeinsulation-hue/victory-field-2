@@ -272,7 +272,7 @@ export function computeDailyBusinessPulse(
       label: 'Flat Crowd Energy',
       category: 'Entertainment',
       lossPerMin: 380,
-      detail: `Rowdie energy ${Math.round(franchise.mascotEnergy ?? 70)}% · Buzz ${franchise.buzz}%`,
+      detail: `Hoot energy ${Math.round(franchise.mascotEnergy ?? 70)}% · Buzz ${franchise.buzz}%`,
       severity: 'warn',
     });
   }
@@ -479,7 +479,7 @@ export function generateRandomBottleneck(
     standName: target.name,
     title: isMerch ? `Low Stock: ${target.name}` : `Queue Spike: ${target.name}`,
     prompt: isMerch
-      ? 'Home jerseys and Rowdie caps are almost gone before the rush ends!'
+      ? 'Home jerseys and Hoot caps are almost gone before the rush ends!'
       : 'Long lines are stalling fan happiness right along the concourse.',
     hint: 'Use Express Restock to stay profitable, or assign a free shift from your reserve bench.',
     quickLabel: 'Express Drop ($2.4k)',

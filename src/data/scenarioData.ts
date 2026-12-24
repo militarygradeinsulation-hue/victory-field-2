@@ -36,7 +36,7 @@ export const OPENING_MANDATES: OpeningMandate[] = [
   },
   {
     id: 'mandate-promo',
-    label: 'Fireworks & Rowdie Blitz',
+    label: 'Fireworks & Hoot Blitz',
     sublabel: '-$18K · +24 Buzz · +1,800 fans for 2 games + tonight’s sky show',
     cashDelta: -18000,
     buzzDelta: 24,
@@ -109,7 +109,7 @@ export const STORY_SCENARIOS: StoryScenario[] = [
               winOddsBonus: 0,
               priceToleranceBonus: 1,
             },
-            outcomeLine: 'Convention badges turned West Street into a sea of Indians navy.',
+            outcomeLine: 'Convention badges turned West Street into a sea of Indy navy.',
           },
           {
             id: 'counter-hotels',
@@ -194,7 +194,7 @@ export const STORY_SCENARIOS: StoryScenario[] = [
       coach: {
         id: 'coach',
         speaker: 'Coach Hank Alvarez',
-        role: 'Indianapolis Indians Manager',
+        role: 'Indy home team Manager',
         accentColor: '#34d399',
         text: '“Boss, our #1 power prospect just stepped off the charter. Bat speed is electric. Do we build tonight’s show around his debut—or ease the kid in?”',
         choices: [
@@ -257,7 +257,7 @@ export const STORY_SCENARIOS: StoryScenario[] = [
   },
   {
     id: 'scn-viral-rowdie',
-    title: 'Rowdie Goes Viral',
+    title: 'Hoot Goes Viral',
     chapterTag: 'Marketing Breakthrough',
     minDay: 4,
     rootNodeId: 'elena',
@@ -267,7 +267,7 @@ export const STORY_SCENARIOS: StoryScenario[] = [
         speaker: 'Elena Brooks',
         role: 'VP of Marketing',
         accentColor: '#fbbf24',
-        text: '“Clip of Rowdie dancing on the third-base dugout roof just cleared 500,000 views! Local influencers want in before tomorrow’s first pitch.”',
+        text: '“Clip of Hoot dancing on the third-base dugout roof just cleared 500,000 views! Local influencers want in before tomorrow’s first pitch.”',
         choices: [
           {
             id: 'creator-night',
@@ -279,7 +279,7 @@ export const STORY_SCENARIOS: StoryScenario[] = [
             repDelta: 5,
             effect: 'rowdie',
             modifier: {
-              label: 'Viral Rowdie Mania',
+              label: 'Viral Hoot Mania',
               remainingDays: 2,
               attendanceBonus: 1700,
               demandMultBonus: 0.18,
@@ -287,11 +287,11 @@ export const STORY_SCENARIOS: StoryScenario[] = [
               winOddsBonus: 0,
               priceToleranceBonus: 1,
             },
-            outcomeLine: 'Rowdie fired T-shirts into the upper deck as phones lit up the bowl!',
+            outcomeLine: 'Hoot fired T-shirts into the upper deck as phones lit up the bowl!',
           },
           {
             id: 'merch-drop',
-            label: 'Rush-Order Limited Rowdie Tees (-$9K)',
+            label: 'Rush-Order Limited Hoot Tees (-$9K)',
             hint: '-$9K · +$3.00 food & merch/fan for 5 games',
             minCash: 9000,
             cashDelta: -9000,
@@ -299,7 +299,7 @@ export const STORY_SCENARIOS: StoryScenario[] = [
             repDelta: 4,
             effect: 'rowdie',
             modifier: {
-              label: 'Viral Rowdie Merch Line',
+              label: 'Viral Hoot Merch Line',
               remainingDays: 5,
               attendanceBonus: 550,
               demandMultBonus: 0.06,
@@ -492,7 +492,7 @@ export const STORY_SCENARIOS: StoryScenario[] = [
   {
     id: 'scn-1902-heritage',
     title: '1902 Heritage Gala',
-    chapterTag: 'Indy’s Original Home Team',
+    chapterTag: 'Indy’s home team',
     minDay: 7,
     rootNodeId: 'heritage',
     nodes: {

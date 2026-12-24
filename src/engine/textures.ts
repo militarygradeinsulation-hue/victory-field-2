@@ -431,7 +431,7 @@ export function createFieldTextures(maxAnisotropy: number): FieldTextureBundle {
   ctx.strokeRect(-scalePx(5), -scalePx(10), scalePx(10), scalePx(20));
   ctx.restore();
 
-  // Official 5-ft On-Deck Circles with Indianapolis Indians Victory Red & Navy logo ring
+  // Official 5-ft On-Deck Circles with Indy home team Victory Red & Navy logo ring
   [toPx(-36, 10), toPx(36, 10)].forEach(([ox, oz]) => {
     ctx.beginPath();
     ctx.arc(ox, oz, scalePx(2.8), 0, Math.PI * 2);
@@ -916,7 +916,7 @@ export function createDynamicScoreboard() {
 
     ctx.fillStyle = '#14284b';
     ctx.fillRect(16, 16, 992, 68);
-    // Eastern Woodlands geometric diamond ribbon-work trim inspired by Indy's Original Home Team brand refresh
+    // Eastern Woodlands geometric diamond ribbon-work trim inspired by Indy's home team brand refresh
     ctx.fillStyle = '#d4a34b';
     ctx.fillRect(16, 80, 992, 5);
     ctx.fillStyle = '#6ba4d9';
@@ -995,7 +995,7 @@ export function createDynamicScoreboard() {
     ctx.textAlign = 'left';
     ctx.font = '700 40px "Barlow Condensed", sans-serif';
     ctx.fillStyle = '#ef4444';
-    ctx.fillText('INDIANS', 40, 256);
+    ctx.fillText('INDY', 40, 256);
     ctx.textAlign = 'center';
     ctx.font = '600 32px "JetBrains Mono", monospace';
     for (let i = 1; i <= 9; i++) {

@@ -34,7 +34,7 @@ export function StoryIntroOverlay({ open, isReplay, onSelectMandate, onSkip }: S
             <IndyOriginalCrest className="h-8 w-8 shrink-0" />
             <div className="min-w-0">
               <div className="text-[11px] font-medium text-[#d4a34b]">
-                Indy’s Original Home Team · Est. 1902
+                Indy’s home team · Est. 1902
               </div>
               <h2
                 className="text-xl sm:text-2xl font-bold leading-none text-[#f3efe6] mt-0.5"
@@ -86,7 +86,7 @@ export function StoryIntroOverlay({ open, isReplay, onSelectMandate, onSkip }: S
             <div className="border-b border-white/10 pb-2.5">
               <div className="font-semibold text-white">1. Office, Staff & Promos</div>
               <p className="mt-0.5 text-slate-300">
-                Open <span className="text-[#fbbf24] font-medium">Office</span> to tune ticket prices, hire marketing & sales pros, launch ad campaigns, and book Fireworks or Rowdie Nights.
+                Open <span className="text-[#fbbf24] font-medium">Office</span> to tune ticket prices, hire marketing & sales pros, launch ad campaigns, and book Fireworks or Hoot Nights.
               </p>
             </div>
             <div className="border-b border-white/10 pb-2.5">
